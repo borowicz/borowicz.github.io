@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Privacy Policy for LastOpened, a local-first macOS app.">
   <title>LastOpened Privacy Policy</title>
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
   <style>
     :root {
       color-scheme: light dark;
@@ -127,7 +129,7 @@
   <main>
     <p class="eyebrow">LastOpened for macOS · Version 1.1</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 9, 2026</p>
+    <p class="updated">Last updated: December 7, 2026</p>
 
     <p class="summary">
       LastOpened is a local-first macOS utility. Application history, selected-folder
@@ -141,7 +143,7 @@
       telemetry, or developer-operated backend. Its current Privacy Manifest declares
       no tracking and no collected data. The app does not upload application history,
       file names, searches, settings, selected URLs, Calendar or Reminders metadata,
-      Photos or Music metadata, or Terminal commands to the developer.
+      Photos or Music metadata, Terminal commands, or Xcode project metadata to the developer.
     </p>
     <p>
       Opening a website, file or another application may cause Safari, the destination
@@ -162,6 +164,7 @@
       7 days, 30 days (the default for new installations), 90 days, or until you delete
       the data. Records are pruned locally when they expire or exceed the record limit.
       You can pause or disable history, clear it, change retention, or ignore selected apps.
+      Quick Bar and Notch reuse these existing local application records; they do not create a separate activity history.
     </p>
     <p>
       LastOpened does not measure foreground time, session duration, idle time or
@@ -181,6 +184,24 @@
       LastOpened does not request Full Disk Access and does not scan your entire home
       folder or disk by default. Quick Look previews are shown only when you explicitly
       request a preview through the macOS interface.
+    </p>
+
+    <h2>Optional Xcode Projects integration</h2>
+    <p>
+      Xcode Projects is off until you enable it in Settings. It can use folders you
+      have already authorized for file access, folders you select specifically for
+      Xcode, or individual <code>.xcodeproj</code> and <code>.xcworkspace</code>
+      packages that you add through the macOS picker. Folder access and manually
+      selected project access are restored with app-scoped, read-only security
+      bookmarks.
+    </p>
+    <p>
+      The integration reads project-package metadata such as names, paths and
+      modification dates. Its supplemental folder scan is bounded to at most 5,000
+      inspected entries per run; it does not scan your entire Mac or index project
+      source contents. When you open an item, LastOpened revalidates the current
+      authorization and opens the selected package with Xcode. Removing a selected
+      folder or project, or disabling the integration, releases its active access.
     </p>
 
     <h2>Optional Calendar integration</h2>
@@ -254,7 +275,7 @@
       Optional integrations remain disabled until you enable them. The relevant
       macOS permission is requested when needed. You can review or revoke permissions
       in System Settings → Privacy &amp; Security. Preferences, app history, folder
-      bookmarks and managed URL bookmarks are stored locally inside the app container.
+      bookmarks, managed URL bookmarks and Xcode project selections are stored locally inside the app container.
       LastOpened does not synchronize this information to a developer cloud service.
     </p>
 
@@ -275,10 +296,11 @@
     <h2>Data deletion</h2>
     <p>
       You can pause, disable or clear application history and change its retention
-      period in Settings. Managed Safari bookmarks can be deleted in Settings.
-      Disabling Terminal history releases access to the selected file. You can remove
-      authorized folders from the app and revoke system permissions in macOS System
-      Settings. Removing LastOpened also removes its local app-container data, subject
+      period in Settings. Managed Safari bookmarks and manually added Xcode projects can
+      be removed in Settings. Disabling Terminal history releases access to the selected
+      file; disabling Xcode Projects or removing an authorized Xcode folder releases its
+      active scoped access. You can remove authorized folders from the app and revoke
+      system permissions in macOS System Settings. Removing LastOpened also removes its local app-container data, subject
       to normal macOS behavior and any separate copies you have made.
     </p>
 
