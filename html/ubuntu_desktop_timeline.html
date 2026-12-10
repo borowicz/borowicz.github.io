@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Evolution of the Ubuntu Desktop — Top Panel & Dock (2004–2026)</title>
+<style>
+:root{--ink:#17212b;--muted:#586575;--line:#cbd4df;--panel:#f3f6fa;--panel2:#e8eef5;--ubuntu:#e95420;--aubergine:#77216f;--red:#df1717;--shadow:0 6px 22px rgba(27,39,55,.07)}
+*{box-sizing:border-box}
+html{background:#edf1f6}
+body{margin:0;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#fff 0,#f6f8fb 340px,#eef2f7 100%)}
+.page{max-width:1680px;margin:0 auto;padding:32px 28px 42px}
+header{text-align:center;padding:8px 10px 24px;border-bottom:1px solid #d5dce5;margin-bottom:20px}
+h1{font-size:clamp(25px,3vw,42px);line-height:1.12;letter-spacing:-.035em;margin:0;font-weight:850;text-transform:uppercase}
+.subtitle{font-size:clamp(14px,1.4vw,19px);color:var(--muted);margin:9px 0 16px}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:#465262}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:24px;height:5px;border-radius:8px;display:inline-block}
+.swatch.gnome{background:#8c929c}.swatch.unity{background:#4b285d}.swatch.dock{background:var(--ubuntu)}
+.intro{display:flex;gap:12px;align-items:flex-start;padding:12px 15px;background:#fff;border:1px solid #dce3eb;border-radius:13px;margin:18px 0 20px;box-shadow:var(--shadow);color:#445160;font-size:13px}
+.intro strong{color:#202b36}
+.timeline{display:flex;flex-direction:column;gap:12px}
+.milestone{height:auto;min-height:34px;border-radius:9px;background:linear-gradient(180deg,#f22b24,#c90000);color:#fff;text-align:center;display:flex;align-items:center;justify-content:center;padding:7px 12px;font-size:13px;font-weight:850;letter-spacing:.045em;text-transform:uppercase;box-shadow:0 2px 6px #b1000027}
+.row{display:grid;grid-template-columns:220px minmax(330px, .95fr) minmax(360px,1.1fr);gap:14px;align-items:stretch;padding:13px;background:linear-gradient(110deg,#f9fbfd,#eaf0f6);border:1px solid #c9d3df;border-radius:15px;box-shadow:var(--shadow);min-width:0}
+.meta{display:flex;flex-direction:column;justify-content:center;padding:8px 6px;min-width:0}
+.year{font-size:14px;font-weight:800;color:#687687;letter-spacing:.07em}
+.version{font-size:21px;line-height:1.17;font-weight:850;letter-spacing:-.025em;margin:3px 0 7px}
+.codename{font-size:12px;color:var(--ubuntu);font-weight:750;margin-bottom:7px}
+.desc{font-size:12px;line-height:1.42;color:#526070}
+.shell{margin-top:9px;display:inline-flex;align-self:flex-start;border-radius:999px;background:#fff;border:1px solid #d3dce6;padding:4px 8px;font-size:10px;font-weight:800;color:#526070;letter-spacing:.04em;text-transform:uppercase}
+.desktop,.detail{border:1px solid #c8d1dc;background:#e2e8ef;border-radius:10px;overflow:hidden;position:relative;min-width:0}
+.desktop{display:flex;align-items:center;justify-content:center;min-height:205px}
+.desktop img{display:block;width:100%;height:100%;max-height:300px;object-fit:contain;background:#151515}
+.details{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-width:0}
+.detail{background:#fff;display:flex;flex-direction:column;min-height:92px}
+.detail-title{padding:5px 9px 4px;font-size:10px;font-weight:900;color:#526070;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #dce3eb;background:#fff}
+.crop{position:relative;flex:1;min-height:72px;background:#dfe6ee;overflow:hidden}
+.crop img{display:block;width:100%;height:100%;min-height:72px;max-height:112px;object-fit:cover}
+.crop.top img{object-position:center top}
+.crop.bottom img{object-position:center bottom}
+.crop.left img{object-position:left center}
+.source{position:absolute;right:9px;bottom:7px;z-index:2;background:#ffffffdf;color:#345a7d;text-decoration:none;font-size:10px;font-weight:800;padding:4px 7px;border-radius:5px;backdrop-filter:blur(4px)}
+.source:hover{text-decoration:underline;background:#fff}
+.fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:12px;color:#586575;font-size:12px;background:repeating-linear-gradient(135deg,#f8fafc,#f8fafc 10px,#edf1f6 10px,#edf1f6 20px)}
+.failed .fallback{display:flex}
+.failed img{opacity:0}
+.footer{margin-top:20px;border-top:1px solid #d3dbe5;padding:16px 3px 0;font-size:11px;color:#5a6674}
+.footer strong{color:#303b48}
+.sources{columns:2;column-gap:28px;margin:8px 0 0;padding-left:18px}
+.sources li{break-inside:avoid;margin:3px 0}
+.sources a{color:#365d82;text-decoration:none}
+.sources a:hover{text-decoration:underline}
+.note{margin-top:12px;padding:10px 12px;border-left:3px solid var(--ubuntu);background:#fff;border-radius:0 8px 8px 0;color:#526070}
+@media(max-width:1050px){.row{grid-template-columns:190px minmax(300px,1fr)}.details{grid-column:2;grid-template-columns:1fr 1fr;grid-template-rows:auto}.detail{min-height:100px}}
+@media(max-width:680px){.page{padding:18px 12px 28px}.row{grid-template-columns:1fr;gap:10px}.meta{padding:4px 3px}.desktop{min-height:0}.desktop img{max-height:none}.details{grid-column:auto;grid-template-columns:1fr;grid-template-rows:1fr 1fr}.sources{columns:1}.version{font-size:19px}}
+@media print{body{background:#fff}.page{max-width:none;padding:12mm}.row{break-inside:avoid;box-shadow:none}.intro,.milestone{box-shadow:none}.source{display:none}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+  <h1>The Evolution of the Ubuntu Desktop</h1>
+  <p class="subtitle">A visual timeline of GNOME panels, Unity Launcher and Ubuntu Dock · 2004–2026</p>
+  <div class="legend">
+    <span><i class="swatch gnome"></i> GNOME 2 top &amp; bottom panels</span>
+    <span><i class="swatch unity"></i> Unity top panel &amp; Launcher</span>
+    <span><i class="swatch dock"></i> GNOME Shell top bar &amp; Ubuntu Dock</span>
+  </div>
+</header>
+<div class="intro"><span aria-hidden="true">ⓘ</span><div><strong>One distinction matters:</strong> early Ubuntu did not have a macOS-style Dock. Ubuntu 4.10–10.04 used GNOME 2 panels; Unity introduced a vertical Launcher in 2011; from Ubuntu 17.10 the default desktop returned to GNOME Shell with Canonical’s Ubuntu Dock. Screenshots are real captures from the linked sources, not AI recreations.</div></div>
+<section class="timeline">
+
+<div class="row" data-id="warty">
+  <div class="meta"><div class="year">2004</div><div class="version">Ubuntu 4.10</div><div class="codename">Warty Warthog</div><div class="desc">The first Ubuntu release. GNOME 2 desktop with Applications / Computer menus, a top panel and a traditional bottom panel.</div><span class="shell">GNOME 2 · two panels</span></div>
+  <div class="desktop visual"><img data-primary="https://www.opensourcefeed.org/screenshots/Ubuntu%204.10/04%20Ubuntu%20GNOME%202.x%20Desktop%20-%20First%20impression.jpg" data-fallback="https://www.computinghistory.org.uk/userdata/images/large/63/13/product-136313.jpg" alt="Ubuntu 4.10 Warty Warthog GNOME 2 desktop screenshot"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://www.opensourcefeed.org/ubuntu-classic-ubuntu-4.10/" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top panel · Applications / Computer</div><div class="crop top visual"><img data-primary="https://www.opensourcefeed.org/screenshots/Ubuntu%204.10/04%20Ubuntu%20GNOME%202.x%20Desktop%20-%20First%20impression.jpg" data-fallback="https://www.opensourcefeed.org/screenshots/Ubuntu%204.10/05%20Application%20Menu.jpg" alt="Ubuntu 4.10 top panel crop"><div class="fallback">Top panel unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Bottom panel · window list / workspaces</div><div class="crop bottom visual"><img data-primary="https://www.opensourcefeed.org/screenshots/Ubuntu%204.10/04%20Ubuntu%20GNOME%202.x%20Desktop%20-%20First%20impression.jpg" data-fallback="https://www.computinghistory.org.uk/userdata/images/large/63/13/product-136313.jpg" alt="Ubuntu 4.10 bottom panel crop"><div class="fallback">Bottom panel unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="row" data-id="lucid">
+  <div class="meta"><div class="year">2010</div><div class="version">Ubuntu 10.04 LTS</div><div class="codename">Lucid Lynx</div><div class="desc">The familiar GNOME 2 layout in the refined Ubuntu visual identity: Applications / Places / System above and a separate bottom panel.</div><span class="shell">GNOME 2.30 · two panels</span></div>
+  <div class="desktop visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/a/aa/Ubuntu_10.04_Lucid_Lynx.png" data-fallback="https://2.bp.blogspot.com/_ESWZWql--Pg/S9vf8eYgoxI/AAAAAAAAAFA/46bOo6sx1mU/s1600/Screenshot6.png" alt="Ubuntu 10.04 Lucid Lynx GNOME desktop"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://commons.wikimedia.org/wiki/File:Ubuntu_10.04_Lucid_Lynx.png" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top panel · Applications / Places / System</div><div class="crop top visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/a/aa/Ubuntu_10.04_Lucid_Lynx.png" data-fallback="https://2.bp.blogspot.com/_ESWZWql--Pg/S9vf8eYgoxI/AAAAAAAAAFA/46bOo6sx1mU/s1600/Screenshot6.png" alt="Ubuntu 10.04 top panel crop"><div class="fallback">Top panel unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Bottom panel · window list / workspaces</div><div class="crop bottom visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/a/aa/Ubuntu_10.04_Lucid_Lynx.png" data-fallback="https://2.bp.blogspot.com/_ESWZWql--Pg/S9vf8eYgoxI/AAAAAAAAAFA/46bOo6sx1mU/s1600/Screenshot6.png" alt="Ubuntu 10.04 bottom panel crop"><div class="fallback">Bottom panel unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="milestone">2011 · Unity becomes the default Ubuntu desktop</div>
+<div class="row" data-id="natty">
+  <div class="meta"><div class="year">2011</div><div class="version">Ubuntu 11.04</div><div class="codename">Natty Narwhal</div><div class="desc">Unity replaces the two-panel GNOME 2 desktop: a global top panel and a vertical Launcher for favourites and running apps.</div><span class="shell">Unity · Launcher</span></div>
+  <div class="desktop visual"><img data-primary="https://www.dedoimedo.com/images/computers_years/2011_1/natty-desktop-live.jpg" alt="Ubuntu 11.04 Natty Narwhal Unity desktop"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://www.dedoimedo.com/computers/ubuntu-natty-narwhal.html" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top panel · global menu / indicators</div><div class="crop top visual"><img data-primary="https://www.dedoimedo.com/images/computers_years/2011_1/natty-desktop-live.jpg" alt="Ubuntu 11.04 Unity top panel"><div class="fallback">Top panel unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Unity Launcher · left edge</div><div class="crop left visual"><img data-primary="https://www.dedoimedo.com/images/computers_years/2011_1/natty-desktop-live.jpg" alt="Ubuntu 11.04 Unity Launcher crop"><div class="fallback">Launcher unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="row" data-id="xenial">
+  <div class="meta"><div class="year">2016</div><div class="version">Ubuntu 16.04 LTS</div><div class="codename">Xenial Xerus</div><div class="desc">A mature Unity 7 desktop. The left Launcher remains the visual anchor; the top panel integrates app menus and system indicators.</div><span class="shell">Unity 7 · Launcher</span></div>
+  <div class="desktop visual"><img data-primary="https://www.everydaylinuxuser.com/-t9X05GKuZCE/VztwFdVvkUI/AAAAAAAAL_U/B6QyTSWB1tsmdUSJmkbb9Au8nJ7UV_BOACLcB/s1600/ubuntudesktop.png" data-fallback="https://www.server-world.info/Ubuntu_16.04/desktop/img/2.png" alt="Ubuntu 16.04 Xenial Xerus Unity desktop"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://www.everydaylinuxuser.com/2016/05/an-everyday-linux-user-review-of-ubuntu.html" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top panel · global menu / indicators</div><div class="crop top visual"><img data-primary="https://www.everydaylinuxuser.com/-t9X05GKuZCE/VztwFdVvkUI/AAAAAAAAL_U/B6QyTSWB1tsmdUSJmkbb9Au8nJ7UV_BOACLcB/s1600/ubuntudesktop.png" data-fallback="https://www.server-world.info/Ubuntu_16.04/desktop/img/2.png" alt="Ubuntu 16.04 top panel crop"><div class="fallback">Top panel unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Unity Launcher · left edge</div><div class="crop left visual"><img data-primary="https://www.everydaylinuxuser.com/-t9X05GKuZCE/VztwFdVvkUI/AAAAAAAAL_U/B6QyTSWB1tsmdUSJmkbb9Au8nJ7UV_BOACLcB/s1600/ubuntudesktop.png" data-fallback="https://www.server-world.info/Ubuntu_16.04/desktop/img/2.png" alt="Ubuntu 16.04 Unity Launcher crop"><div class="fallback">Launcher unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="milestone">2017 · GNOME Shell returns · Ubuntu Dock replaces Unity Launcher</div>
+<div class="row" data-id="artful">
+  <div class="meta"><div class="year">2017</div><div class="version">Ubuntu 17.10</div><div class="codename">Artful Aardvark</div><div class="desc">Ubuntu returns to GNOME Shell and ships Canonical’s Ubuntu Dock by default — a customized Dash to Dock extension.</div><span class="shell">GNOME Shell · Ubuntu Dock</span></div>
+  <div class="desktop visual"><img data-primary="https://didrocks.fr/images/artful-shell-transition/friday-18-august-default.png" data-fallback="https://news-cdn.softpedia.com/images/news2/canonical-unveils-the-ubuntu-dock-here-s-what-it-looks-like-on-ubuntu-17-10-517435-2.jpg" alt="Ubuntu 17.10 Artful Aardvark GNOME Shell desktop"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://didrocks.fr/2017/08/18/ubuntu-gnome-shell-in-artful-day-5/" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top bar · Activities / clock / status</div><div class="crop top visual"><img data-primary="https://didrocks.fr/images/artful-shell-transition/friday-18-august-default.png" data-fallback="https://news-cdn.softpedia.com/images/news2/canonical-unveils-the-ubuntu-dock-here-s-what-it-looks-like-on-ubuntu-17-10-517435-2.jpg" alt="Ubuntu 17.10 GNOME top bar crop"><div class="fallback">Top bar unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Ubuntu Dock · left edge</div><div class="crop left visual"><img data-primary="https://didrocks.fr/images/artful-shell-transition/friday-18-august-default.png" data-fallback="https://news-cdn.softpedia.com/images/news2/canonical-unveils-the-ubuntu-dock-here-s-what-it-looks-like-on-ubuntu-17-10-517435-2.jpg" alt="Ubuntu 17.10 Ubuntu Dock crop"><div class="fallback">Dock unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="row" data-id="focal">
+  <div class="meta"><div class="year">2020</div><div class="version">Ubuntu 20.04 LTS</div><div class="codename">Focal Fossa</div><div class="desc">GNOME 3.36 with the Yaru refresh. The left Ubuntu Dock and top bar establish the modern Ubuntu desktop pattern.</div><span class="shell">GNOME 3.36 · Yaru</span></div>
+  <div class="desktop visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/2/21/Desktop_Ubuntu_20.04.png" data-fallback="https://linuxavante.com/user/pages/01.home/o-que-ha-de-novo-no-ubuntu-20-04-lts-focal-fossa-com-capturas-de-tela/ubuntu2004-desktop.webp" alt="Ubuntu 20.04 Focal Fossa desktop"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://commons.wikimedia.org/wiki/File:Desktop_Ubuntu_20.04.png" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top bar · Activities / clock / system status</div><div class="crop top visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/2/21/Desktop_Ubuntu_20.04.png" data-fallback="https://linuxavante.com/user/pages/01.home/o-que-ha-de-novo-no-ubuntu-20-04-lts-focal-fossa-com-capturas-de-tela/ubuntu2004-desktop.webp" alt="Ubuntu 20.04 top bar crop"><div class="fallback">Top bar unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Ubuntu Dock · left edge</div><div class="crop left visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/2/21/Desktop_Ubuntu_20.04.png" data-fallback="https://linuxavante.com/user/pages/01.home/o-que-ha-de-novo-no-ubuntu-20-04-lts-focal-fossa-com-capturas-de-tela/ubuntu2004-desktop.webp" alt="Ubuntu 20.04 Ubuntu Dock crop"><div class="fallback">Dock unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="row" data-id="jammy">
+  <div class="meta"><div class="year">2022</div><div class="version">Ubuntu 22.04 LTS</div><div class="codename">Jammy Jellyfish</div><div class="desc">GNOME 42 and Yaru. The Activities top bar and persistent left-side Ubuntu Dock remain familiar, with updated shell and app styling.</div><span class="shell">GNOME 42 · Yaru</span></div>
+  <div class="desktop visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/a/ac/Ubuntu_22.04_LTS_Jammy_Jellyfish.png" alt="Ubuntu 22.04 Jammy Jellyfish GNOME 42 desktop"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://commons.wikimedia.org/wiki/File:Ubuntu_22.04_LTS_Jammy_Jellyfish.png" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top bar · Activities / clock / quick settings</div><div class="crop top visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/a/ac/Ubuntu_22.04_LTS_Jammy_Jellyfish.png" alt="Ubuntu 22.04 top bar crop"><div class="fallback">Top bar unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Ubuntu Dock · left edge</div><div class="crop left visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/a/ac/Ubuntu_22.04_LTS_Jammy_Jellyfish.png" alt="Ubuntu 22.04 Ubuntu Dock crop"><div class="fallback">Dock unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="row" data-id="noble">
+  <div class="meta"><div class="year">2024</div><div class="version">Ubuntu 24.04 LTS</div><div class="codename">Noble Numbat</div><div class="desc">GNOME 46 and the refined Yaru desktop. The top bar and left Dock keep the same overall structure while icons, notifications and quick settings evolve.</div><span class="shell">GNOME 46 · Yaru</span></div>
+  <div class="desktop visual"><img data-primary="https://itsfoss.com/content/images/2024/04/ubuntu-24-04-home.png" data-fallback="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/f/9/f9921880e30c6dffb3d303fbab17d39ce5e8c1d3.jpeg" alt="Ubuntu 24.04 Noble Numbat desktop"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://itsfoss.com/ubuntu-24-04-lts-review/" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top bar · clock / status indicators</div><div class="crop top visual"><img data-primary="https://itsfoss.com/content/images/2024/04/ubuntu-24-04-home.png" data-fallback="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/f/9/f9921880e30c6dffb3d303fbab17d39ce5e8c1d3.jpeg" alt="Ubuntu 24.04 top bar crop"><div class="fallback">Top bar unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Ubuntu Dock · left edge</div><div class="crop left visual"><img data-primary="https://itsfoss.com/content/images/2024/04/ubuntu-24-04-home.png" data-fallback="https://ubuntucommunity.s3.us-east-2.amazonaws.com/original/3X/f/9/f9921880e30c6dffb3d303fbab17d39ce5e8c1d3.jpeg" alt="Ubuntu 24.04 Ubuntu Dock crop"><div class="fallback">Dock unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="milestone">2026 · GNOME 50 arrives with Ubuntu 26.04 LTS</div>
+<div class="row" data-id="resolute">
+  <div class="meta"><div class="year">2026</div><div class="version">Ubuntu 26.04 LTS</div><div class="codename">Resolute Raccoon</div><div class="desc">GNOME 50 with Yaru. The default capture shows the current Ubuntu Dock at the left, a dark top bar and the new raccoon artwork.</div><span class="shell">GNOME 50 · Yaru</span></div>
+  <div class="desktop visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/c/c1/Ubuntu_26.04_LTS_default_desktop_-_English.png" data-fallback="https://upload.wikimedia.org/wikipedia/commons/1/12/Ubuntu_26.04_LTS_desktop.png" alt="Ubuntu 26.04 Resolute Raccoon GNOME 50 desktop"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://commons.wikimedia.org/wiki/File:Ubuntu_26.04_LTS_default_desktop_-_English.png" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top bar · workspaces / clock / quick settings</div><div class="crop top visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/c/c1/Ubuntu_26.04_LTS_default_desktop_-_English.png" data-fallback="https://upload.wikimedia.org/wikipedia/commons/1/12/Ubuntu_26.04_LTS_desktop.png" alt="Ubuntu 26.04 top bar crop"><div class="fallback">Top bar unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Ubuntu Dock · left edge</div><div class="crop left visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/c/c1/Ubuntu_26.04_LTS_default_desktop_-_English.png" data-fallback="https://upload.wikimedia.org/wikipedia/commons/1/12/Ubuntu_26.04_LTS_desktop.png" alt="Ubuntu 26.04 Ubuntu Dock crop"><div class="fallback">Dock unavailable — open source page.</div></div></div>
+  </div>
+</div>
+
+<div class="row" data-id="stonking">
+  <div class="meta"><div class="year">2026</div><div class="version">Ubuntu 26.10</div><div class="codename">Stonking Stingray</div><div class="desc">GNOME 51. The current interim release. This community capture shows the Dock centered along the bottom edge; its placement is configurable.</div><span class="shell">GNOME 51 · Yaru</span></div>
+  <div class="desktop visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/d/de/Screenshot_From_2026-10-20_22-33-11.png" alt="Ubuntu 26.10 Stonking Stingray desktop, GNOME 51"><div class="fallback">Screenshot could not be loaded.<br>Use the source link to view the original.</div><a class="source" href="https://commons.wikimedia.org/wiki/File:Screenshot_From_2026-10-20_22-33-11.png" target="_blank" rel="noopener">Source ↗</a></div>
+  <div class="details">
+    <div class="detail"><div class="detail-title">Top bar · date / system status</div><div class="crop top visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/d/de/Screenshot_From_2026-10-20_22-33-11.png" alt="Ubuntu 26.10 GNOME 51 top bar crop"><div class="fallback">Top bar unavailable — open source page.</div></div></div>
+    <div class="detail"><div class="detail-title">Dock · bottom position in this capture</div><div class="crop bottom visual"><img data-primary="https://upload.wikimedia.org/wikipedia/commons/d/de/Screenshot_From_2026-10-20_22-33-11.png" alt="Ubuntu 26.10 Dock crop"><div class="fallback">Dock unavailable — open source page.</div></div></div>
+  </div>
+</div>
+    <div style="text-align: center">
+        <br/><br/>
+        borowicz.github.io/html/ubuntu_desktop_timeline.html
+        <br/><br/>
+    </div>
+</section>
+<footer class="footer">
+  <strong>Historical note:</strong> “Panel”, “Launcher” and “Dock” are not interchangeable. GNOME 2 used top and bottom panels; Unity introduced its own left Launcher in Ubuntu 11.04; Ubuntu 17.10 moved to GNOME Shell and shipped Ubuntu Dock. From GNOME Shell onwards, the Dock’s position can be changed, so a screenshot may show a different placement from the default.
+  <div class="note"><strong>Latest release check:</strong> Ubuntu 26.10 “Stonking Stingray” was released on 15 October 2026 and ships GNOME 51. Ubuntu 26.04 LTS “Resolute Raccoon” was released on 23 April 2026 and ships GNOME 50. The 26.10 screenshot above is a CC0 community capture; the Dock is shown at the bottom, not in the default left-side position.</div>
+  <strong>Image sources &amp; credits</strong>
+  <ol class="sources">
+    <li><a href="https://www.opensourcefeed.org/ubuntu-classic-ubuntu-4.10/" target="_blank" rel="noopener">Ubuntu 4.10 Warty — OpenSourceFeed</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Ubuntu_10.04_Lucid_Lynx.png" target="_blank" rel="noopener">Ubuntu 10.04 Lucid — Wikimedia Commons</a></li>
+    <li><a href="https://www.dedoimedo.com/computers/ubuntu-natty-narwhal.html" target="_blank" rel="noopener">Ubuntu 11.04 Natty — Dedoimedo</a></li>
+    <li><a href="https://www.everydaylinuxuser.com/2016/05/an-everyday-linux-user-review-of-ubuntu.html" target="_blank" rel="noopener">Ubuntu 16.04 Xenial — Everyday Linux User</a></li>
+    <li><a href="https://didrocks.fr/2017/08/18/ubuntu-gnome-shell-in-artful-day-5/" target="_blank" rel="noopener">Ubuntu 17.10 Artful — Didier Roche</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Desktop_Ubuntu_20.04.png" target="_blank" rel="noopener">Ubuntu 20.04 Focal — Wikimedia Commons</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Ubuntu_22.04_LTS_Jammy_Jellyfish.png" target="_blank" rel="noopener">Ubuntu 22.04 Jammy — Wikimedia Commons</a></li>
+    <li><a href="https://itsfoss.com/ubuntu-24-04-lts-review/" target="_blank" rel="noopener">Ubuntu 24.04 Noble — It's FOSS</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Ubuntu_26.04_LTS_default_desktop_-_English.png" target="_blank" rel="noopener">Ubuntu 26.04 Resolute — Wikimedia Commons</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Screenshot_From_2026-10-20_22-33-11.png" target="_blank" rel="noopener">Ubuntu 26.10 Stonking — Wikimedia Commons (CC0)</a></li>
+  </ol>
+</footer>
+</main>
+<script>
+(function(){
+  document.querySelectorAll('img[data-primary]').forEach(function(img){
+    const primary=img.dataset.primary;
+    const fallback=img.dataset.fallback;
+    img.referrerPolicy='no-referrer';
+    img.loading='lazy';
+    img.onerror=function(){
+      if(fallback && !img.dataset.triedFallback){
+        img.dataset.triedFallback='1';
+        img.src=fallback;
+        return;
+      }
+      const wrapper=img.closest('.visual');
+      if(wrapper) wrapper.classList.add('failed');
+    };
+    img.src=primary;
+  });
+})();
+</script>
+</body>
+</html>
